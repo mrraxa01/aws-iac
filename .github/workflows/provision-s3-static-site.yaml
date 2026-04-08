@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
   
     steps:
+      - uses: hashicorp/setup-terraform@v4
+      
       - name: Checkout Repository
         uses: actions/checkout@v2
     
@@ -25,7 +27,7 @@ jobs:
           export BUCKET_NAME=$(echo "${{ github.event.issue.title }}")
           echo "Bucket Name: $BUCKET_NAME"
           echo "BUCKET_NAME=$BUCKET_NAME" >> $GITHUB_ENV
-      
+
       - name: Run Terraform
         run: |
           cd terraform
